@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | Add Product</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col pt-20">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/adminhome/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub <span class="text-[10px] font-black uppercase tracking-[0.3em] ml-2 px-3 py-1 bg-brand-50 rounded-full">Admin</span></span>
+        </a>
+        
+        <div class="hidden lg:flex items-center space-x-10">
+            <a href="/adminhome/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Dashboard</a>
+            <a href="/viewproduct/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Inventory</a>
+            <a href="/addproduct/" class="text-brand-600 font-bold border-b-2 border-brand-600 pb-1">+ Add Product</a>
+            <a href="/logout/" class="bg-slate-900 text-white font-bold px-6 py-2 rounded-full hover:bg-slate-800 transition-all active:scale-95 text-sm uppercase tracking-widest shadow-lg shadow-slate-200">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="bg-gradient-to-br from-brand-700 to-indigo-900 text-white py-20 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-5xl font-black mb-4 tracking-tight">Injection Protocol</h1>
+        <p class="text-brand-100 text-lg font-medium opacity-80 italic">Register premium assets into the BorrowHub marketplace ecosystem.</p>
+    </div>
+</section>
+
+<!-- CONTENT -->
+<main class="max-w-3xl mx-auto w-full px-6 -mt-12 mb-24 flex-grow">
+    <div class="bg-white rounded-[48px] shadow-2xl shadow-brand-100/40 overflow-hidden border border-slate-100">
+        <div class="p-10 md:p-16">
+            
+            {% if messages %}
+            <div class="mb-10 space-y-4">
+                {% for message in messages %}
+                <div class="p-6 rounded-3xl {% if message.tags == 'success' %}bg-brand-50 border border-brand-100 text-brand-700{% else %}bg-rose-50 border border-rose-100 text-rose-700{% endif %} font-black text-xs uppercase tracking-widest text-center animate-pulse">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" action="/addproduct/" enctype="multipart/form-data" class="space-y-10">
+                {% csrf_token %}
+                
+                <div class="space-y-3">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-3">Designation / Name</label>
+                    <input type="text" name="productname" required placeholder="PRODUCT IDENTIFIER"
+                           class="w-full p-6 bg-slate-50 border border-slate-200 rounded-[28px] focus:border-brand-500 focus:bg-white outline-none transition-all font-bold text-slate-800 uppercase shadow-sm">
+                </div>
+
+                <div class="space-y-3">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-3">Functional Description</label>
+                    <textarea name="description" required rows="5" placeholder="Operational details, condition parameters, and usage protocols..."
+                              class="w-full p-6 bg-slate-50 border border-slate-200 rounded-[28px] focus:border-brand-500 focus:bg-white outline-none transition-all font-medium text-slate-700 resize-none shadow-sm"></textarea>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-3">Asset Classification</label>
+                        <div class="relative">
+                            <select name="Category" required
+                                    class="w-full p-6 bg-slate-50 border border-slate-200 rounded-[28px] focus:border-brand-500 focus:bg-white outline-none transition-all font-bold text-slate-800 appearance-none shadow-sm uppercase">
+                                <option value="">SELECT SEGMENT</option>
+                                <option>Electronics</option>
+                                <option>Vehicles</option>
+                                <option>Tools</option>
+                                <option>Furniture</option>
+                                <option>Books</option>
+                                <option>Others</option>
+                            </select>
+                            <div class="absolute right-6 top-1/2 -translate-y-1/2 pointer-events-none opacity-40">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path></svg>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-3">Diurnal Rate (INR)</label>
+                        <div class="relative">
+                            <span class="absolute left-6 top-1/2 -translate-y-1/2 text-brand-600 font-black">₹</span>
+                            <input type="number" name="rent" required min="1" placeholder="PRICE/DAY"
+                                   class="w-full p-6 pl-12 bg-slate-50 border border-slate-200 rounded-[28px] focus:border-brand-500 focus:bg-white outline-none transition-all font-black text-slate-800 shadow-sm uppercase">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-3">Visual Verification (Image)</label>
+                    <div class="relative group">
+                        <input type="file" name="Image" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                        <div class="p-12 border-2 border-dashed border-slate-200 rounded-[40px] text-center group-hover:border-brand-400 transition-all bg-slate-50 group-hover:bg-brand-50/50">
+                            <div class="w-16 h-16 bg-white rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-sm text-3xl group-hover:scale-110 transition-transform">📸</div>
+                            <p class="text-sm font-black text-slate-500 group-hover:text-brand-600 uppercase tracking-widest">Capture Node Image</p>
+                            <p class="text-[9px] text-slate-400 uppercase mt-4 tracking-[0.2em]">Lossless Format Preferred • Max 5MB</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-10">
+                    <button type="submit" 
+                            class="w-full py-8 bg-brand-600 hover:bg-brand-700 text-white font-black rounded-[32px] shadow-2xl shadow-brand-100/50 transition-all transform hover:-translate-y-1 active:scale-95 uppercase tracking-[0.3em] text-sm">
+                        INITIALIZE DEPLOYMENT
+                    </button>
+                    <p class="text-center text-[9px] font-black text-slate-400 uppercase tracking-[0.4em] mt-8 opacity-40">BorrowHub Asset Entry Terminal • 2026</p>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-slate-900 text-slate-500 py-16 text-center border-t border-slate-800 mt-auto">
+    <div class="flex flex-col items-center gap-4">
+        <h5 class="text-white font-black text-2xl tracking-tighter">BorrowHub</h5>
+        <p class="text-xs font-bold opacity-30 uppercase tracking-[0.2em]">Secure Inventory Link • Authorized Personnel Only</p>
+    </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const inputs = {
+        rent: document.querySelector('input[name="rent"]'),
+        image: document.querySelector('input[name="Image"]'),
+        form: document.querySelector('form')
+    };
+
+    const validateRent = () => {
+        const val = parseFloat(inputs.rent.value);
+        if (isNaN(val) || val <= 0) {
+            inputs.rent.classList.add('border-rose-500', 'ring-1', 'ring-rose-200');
+            return false;
+        } else {
+            inputs.rent.classList.remove('border-rose-500', 'ring-1', 'ring-rose-200');
+            return true;
+        }
+    };
+
+    inputs.image.addEventListener('change', function() {
+        if(this.files[0]) {
+             if(this.files[0].size > 5 * 1024 * 1024) {
+                 alert('Asset density too high (Max 5MB)');
+                 this.value = '';
+             }
+        }
+    });
+
+    inputs.form.addEventListener('submit', (e) => {
+        if (!validateRent()) {
+            e.preventDefault();
+            alert('Financial value must be positive.');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

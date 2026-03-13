@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | Premium Marketplace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/userhome/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub</span>
+        </a>
+        
+        <div class="hidden lg:flex items-center space-x-10">
+            <a href="/userhome/" class="text-brand-600 font-bold border-b-2 border-brand-600 pb-1">Home</a>
+            <a href="/my_listings/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">📦 My Listings</a>
+            <a href="/cart_view/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">🛒 Cart</a>
+            <a href="/complaint/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">📢 Complaints</a>
+            <a href="/profile/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">👤 Profile</a>
+            <a href="/logout/" class="bg-brand-600 text-white font-bold px-6 py-2 rounded-full hover:bg-brand-700 shadow-md shadow-brand-200 transition-all active:scale-95">
+                Logout
+            </a>
+        </div>
+
+        <button class="lg:hidden text-brand-700">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+            </svg>
+        </button>
+    </div>
+</nav>
+
+<!-- HERO / HEADER -->
+<section class="pt-40 pb-20 bg-gradient-to-br from-brand-700 to-indigo-800 text-white px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-5xl md:text-6xl font-black mb-6 tracking-tight">Access Anything, <span class="text-brand-200">Anytime.</span></h1>
+        <p class="text-xl opacity-90 font-medium">Find the perfect rental for your next project or adventure.</p>
+    </div>
+</section>
+
+<!-- SEARCH & CATEGORY -->
+<section class="max-w-7xl mx-auto -mt-10 px-6 space-y-12">
+    <!-- Search Bar -->
+    <form action="/userhome/" method="GET" class="max-w-3xl mx-auto relative group">
+        <div class="absolute inset-0 bg-brand-400/20 blur-2xl rounded-3xl opacity-0 group-focus-within:opacity-100 transition-opacity"></div>
+        <div class="relative bg-white border border-slate-200 rounded-[28px] shadow-2xl p-2 flex items-center">
+            <div class="pl-6 pr-4 text-slate-400">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+            <input type="text" name="search" placeholder="Search for tools, electronics, vehicles..." value="{{ request.GET.search|default:'' }}"
+                   class="w-full py-4 bg-transparent outline-none font-semibold text-slate-700 text-lg placeholder:text-slate-400">
+            <button type="submit" class="bg-brand-600 text-white px-10 py-4 rounded-[22px] font-bold hover:bg-brand-700 shadow-xl shadow-brand-200 transition-all active:scale-95">
+                Search
+            </button>
+        </div>
+    </form>
+
+    <!-- Category Pill Buttons -->
+    <div class="flex justify-center flex-wrap gap-4">
+
+        <a href="/userhome/?category=All" 
+           class="px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border-2 
+           {% if selected_category == 'All' or not selected_category %}bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-100 -translate-y-1{% else %}bg-white border-slate-100 text-slate-500 hover:border-brand-300 hover:text-brand-600 hover:shadow-xl{% endif %}">
+            📦 All Items
+        </a>
+        <a href="/userhome/?category=Vehicles" 
+           class="px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border-2 
+           {% if selected_category == 'Vehicles' %}bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-100 -translate-y-1{% else %}bg-white border-slate-100 text-slate-500 hover:border-brand-300 hover:text-brand-600 hover:shadow-xl{% endif %}">
+            🚗 Vehicles
+        </a>
+        <a href="/userhome/?category=Tools" 
+           class="px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border-2 
+           {% if selected_category == 'Tools' %}bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-100 -translate-y-1{% else %}bg-white border-slate-100 text-slate-500 hover:border-brand-300 hover:text-brand-600 hover:shadow-xl{% endif %}">
+            🛠 Tools
+        </a>
+        <a href="/userhome/?category=Electronics" 
+           class="px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border-2 
+           {% if selected_category == 'Electronics' %}bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-100 -translate-y-1{% else %}bg-white border-slate-100 text-slate-500 hover:border-brand-300 hover:text-brand-600 hover:shadow-xl{% endif %}">
+            💻 Electronics
+        </a>
+        <a href="/userhome/?category=Furniture" 
+           class="px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border-2 
+           {% if selected_category == 'Furniture' %}bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-100 -translate-y-1{% else %}bg-white border-slate-100 text-slate-500 hover:border-brand-300 hover:text-brand-600 hover:shadow-xl{% endif %}">
+            🏠 Furniture
+        </a>
+        <a href="/userhome/?category=Others" 
+           class="px-8 py-3 rounded-full font-bold text-sm tracking-wide transition-all border-2 
+           {% if selected_category == 'Others' %}bg-brand-600 border-brand-600 text-white shadow-lg shadow-brand-100 -translate-y-1{% else %}bg-white border-slate-100 text-slate-500 hover:border-brand-300 hover:text-brand-600 hover:shadow-xl{% endif %}">
+            🧩 Others
+        </a>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="max-w-7xl mx-auto py-24 px-6">
+    <div class="flex items-center justify-between mb-12">
+        <h3 class="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-3">
+            <span class="w-2 h-10 bg-brand-600 rounded-full"></span>
+            Recommended for you
+        </h3>
+        <span class="text-slate-400 font-semibold">{{ products.count }} items found</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for product in products %}
+        <div class="group bg-white rounded-[40px] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-brand-100 hover:-translate-y-2 transition-all duration-500 overflow-hidden flex flex-col h-full">
+
+            <!-- IMAGE CONTAINER -->
+            <div class="relative h-[280px] overflow-hidden">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700">
+                {% else %}
+                    <div class="h-full w-full bg-slate-100 flex items-center justify-center text-slate-300">
+                        <svg class="w-20 h-20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                {% endif %}
+                <div class="absolute top-6 right-6 flex flex-col items-end gap-2">
+                    <span class="bg-white/90 backdrop-blur-md text-brand-700 font-extrabold px-5 py-2 rounded-2xl shadow-xl text-lg">
+                        ₹{{ product.rent_per_day }}<span class="text-sm text-slate-400 font-semibold">/day</span>
+                    </span>
+                    {% if not product.available %}
+                    <span class="bg-rose-500 text-white font-black px-4 py-1.5 rounded-xl shadow-lg shadow-rose-200 text-[10px] uppercase tracking-widest">
+                        Rented Out
+                    </span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- CONTENT -->
+            <div class="p-8 flex flex-col flex-grow">
+                <h5 class="text-2xl font-bold mb-3 text-slate-900 group-hover:text-brand-600 transition-colors">{{ product.name }}</h5>
+                <p class="text-slate-500 font-medium mb-8 line-clamp-2 leading-relaxed">
+                    {{ product.description }}
+                </p>
+
+                <!-- FORM -->
+                {% if product.available %}
+                <form action="/add_to_cart/" method="post" class="mt-auto">
+                    {% csrf_token %}
+                    <input type="hidden" name="product_id" value="{{ product.id }}">
+
+                    <div class="flex items-center gap-4 mb-6 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <label class="text-sm font-bold text-slate-500 uppercase tracking-widest">Duration</label>
+                        <div class="flex flex-1">
+                            <input type="number" name="days"
+                                   class="w-full bg-white border border-slate-200 rounded-l-xl px-4 py-2 font-bold text-brand-700 focus:border-brand-500 outline-none"
+                                   value="1" min="1">
+                            <span class="bg-slate-200 text-slate-600 px-4 py-2 rounded-r-xl font-bold text-xs flex items-center uppercase">Days</span>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-brand-600 hover:bg-brand-700 text-white font-black py-5 rounded-[22px] shadow-lg shadow-brand-100 transition-all hover:shadow-brand-300 active:scale-[0.98] uppercase tracking-wider">
+                        Add to Wishlist
+                    </button>
+                </form>
+                {% else %}
+                <div class="mt-auto p-6 bg-slate-50 rounded-[28px] border border-slate-100 text-center">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-1">Current Status</p>
+                    <p class="text-slate-900 font-bold mb-2">Currently Rented Out</p>
+                    <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+                        <span class="w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse"></span>
+                        <span class="text-[10px] font-black text-slate-600 uppercase tracking-wider">Back on {{ product.expected_return }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-32">
+            <div class="w-24 h-24 bg-slate-50 rounded-full flex items-center justify-center mx-auto mb-6 text-slate-300 text-5xl">
+                🔎
+            </div>
+            <h4 class="text-2xl font-bold text-slate-800 mb-2">No items found</h4>
+            <p class="text-slate-400 font-medium">Try searching for something else or browse another category.</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 py-16 text-center border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-col items-center gap-4 mb-8">
+            <img src="{% static 'images/logo.svg' %}" alt="Logo" class="w-10 h-10 brightness-0 invert">
+            <h5 class="text-white font-black text-2xl tracking-tighter">BorrowHub</h5>
+        </div>
+        <p class="text-slate-500 font-medium mb-8">© 2026 BorrowHub | Redefining ownership through sustainable sharing.</p>
+        <div class="flex justify-center gap-8 text-sm font-bold uppercase tracking-widest">
+            <a href="#" class="hover:text-white transition-colors">Privacy</a>
+            <a href="#" class="hover:text-white transition-colors">Terms</a>
+            <a href="/complaint/" class="hover:text-white transition-colors">Contact</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

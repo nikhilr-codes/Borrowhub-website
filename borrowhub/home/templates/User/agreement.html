@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agreement | BorrowHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] min-h-screen flex flex-col items-center justify-center p-4 md:p-8 relative">
+
+<!-- Background Accents -->
+<div class="fixed inset-0 bg-gradient-to-br from-brand-700 to-indigo-900 z-0">
+    <div class="absolute top-0 right-0 w-[600px] h-[600px] bg-brand-400 rounded-full blur-[150px] opacity-20 -translate-y-1/2 translate-x-1/2"></div>
+    <div class="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-400 rounded-full blur-[150px] opacity-20 translate-y-1/2 -translate-x-1/2"></div>
+</div>
+
+<!-- Agreement Box -->
+<div class="relative z-10 w-full max-w-2xl bg-white/80 backdrop-blur-2xl rounded-[32px] md:rounded-[48px] shadow-2xl border border-white/30 p-6 md:p-16 my-8 transition-all duration-700">
+    
+    <!-- Branding -->
+    <div class="text-center mb-8 md:mb-12">
+        <div class="inline-flex items-center gap-3 font-extrabold text-brand-700 mb-4">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span class="text-2xl tracking-tighter">BorrowHub</span>
+        </div>
+        <h2 class="text-4xl font-black text-slate-900 tracking-tight">User Agreement</h2>
+        <div class="w-12 h-1.5 bg-brand-600 mx-auto rounded-full mt-4"></div>
+    </div>
+
+    <!-- Scrollable Terms -->
+    <div class="bg-white/50 border border-slate-200/60 rounded-[24px] md:rounded-[32px] p-4 md:p-8 h-[300px] md:h-[380px] overflow-y-auto mb-8 md:mb-10 custom-scrollbar space-y-6" id="termsBox" onscroll="enableCheckbox()">
+        <div class="space-y-8 text-slate-600 font-medium leading-relaxed">
+            <div class="space-y-3">
+                <span class="text-[10px] font-black text-brand-600 uppercase tracking-[0.2em] block">01 / Handover protocol</span>
+                <p class="text-sm">The User is solely responsible for retrieving the rented equipment from the designated BorrowHub center. By taking possession of the item, the User acknowledges that they have inspected the equipment and confirmed it is in good working condition.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <span class="text-[10px] font-black text-brand-600 uppercase tracking-[0.2em] block">02 / Liability & damage</span>
+                <p class="text-sm">The User assumes full financial responsibility for the equipment during the rental period. Any damage, loss, or theft of the item must be compensated by the User at the full repair or replacement cost determined by BorrowHub.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <span class="text-[10px] font-black text-brand-600 uppercase tracking-[0.2em] block">03 / Financial commitment</span>
+                <p class="text-sm">All rental fees and security deposits (if applicable) must be paid in full before the item is released to the User. Cancellations follow the standard platform policy.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <span class="text-[10px] font-black text-brand-600 uppercase tracking-[0.2em] block">04 / Ethical operation</span>
+                <p class="text-sm">Any misuse of the rented items or the BorrowHub platform, including providing false information or late returns, may lead to immediate account suspension and potential legal action.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <span class="text-[10px] font-black text-brand-600 uppercase tracking-[0.2em] block">05 / Security verification</span>
+                <p class="text-sm">To ensure safety and trust, Users must provide valid and genuine Aadhaar details. BorrowHub reserves the right to verify these details before approving any rental request.</p>
+            </div>
+            
+            <div class="space-y-3">
+                <span class="text-[10px] font-black text-brand-600 uppercase tracking-[0.2em] block">06 / Data sovereignty</span>
+                <p class="text-sm">Your personal data is encrypted and handled in accordance with our high-standard Privacy Policy. We do not share your sensitive information with third parties without explicit consent.</p>
+            </div>
+            
+            <div class="pt-8 border-t border-slate-100 mt-10 text-center">
+                <p class="text-brand-600 font-black uppercase text-[9px] tracking-[0.3em] bg-brand-50 inline-block px-6 py-2 rounded-full">Scroll to the end to authorize</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Container -->
+    <form method="POST" class="space-y-8">
+        {% csrf_token %}
+
+        <label class="flex items-center gap-4 cursor-pointer group px-4">
+            <div class="relative flex items-center">
+                <input type="checkbox" id="agreeCheck" disabled class="w-6 h-6 rounded-lg border-2 border-slate-200 text-brand-600 focus:ring-brand-500 transition-all cursor-not-allowed peer appearance-none checked:bg-brand-600 checked:border-brand-600">
+                <svg class="absolute w-4 h-4 text-white left-1 pointer-events-none opacity-0 peer-checked:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <span class="text-sm font-bold text-slate-500 group-hover:text-slate-800 transition-colors">I accept the BorrowHub Digital Agreement</span>
+        </label>
+
+        <button id="acceptBtn" disabled class="w-full py-4 md:py-6 bg-brand-600 text-white font-black rounded-[24px] shadow-xl shadow-brand-100/50 transition-all transform hover:-translate-y-1 active:scale-95 uppercase tracking-[0.2em] text-sm disabled:bg-slate-100 disabled:text-slate-400 disabled:transform-none disabled:shadow-none border border-brand-500/10">
+            CONTINUE TO DASHBOARD
+        </button>
+    </form>
+</div>
+
+<style>
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #cbd5e1; }
+</style>
+
+<script>
+    function enableCheckbox() {
+        let box = document.getElementById("termsBox");
+        let checkbox = document.getElementById("agreeCheck");
+        if (box.scrollTop + box.clientHeight >= box.scrollHeight - 30) {
+            checkbox.disabled = false;
+            checkbox.classList.remove('cursor-not-allowed');
+            checkbox.classList.add('cursor-pointer');
+        }
+    }
+
+    document.getElementById("agreeCheck").addEventListener("change", function () {
+        document.getElementById("acceptBtn").disabled = !this.checked;
+        if(this.checked) {
+             document.getElementById("acceptBtn").classList.add('hover:bg-brand-700');
+        } else {
+             document.getElementById("acceptBtn").classList.remove('hover:bg-brand-700');
+        }
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub Admin | Return Management</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Outfit', 'sans-serif'] },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff', 100: '#e0effe', 200: '#bae2fd',
+                            300: '#7ccbfd', 400: '#38aff9', 500: '#0e94e9',
+                            600: '#0276c7', 700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen pt-24">
+    <!-- Navbar (Simplified Admin) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200 h-20 flex items-center">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/adminhome/">
+                <span>BorrowHub <span class="text-[10px] font-black uppercase tracking-[0.3em] ml-2 px-3 py-1 bg-brand-50 rounded-full">Admin</span></span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/adminhome/" class="text-sm font-bold text-slate-600 hover:text-brand-600 transition-colors">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        <div class="mb-12">
+            <h1 class="text-4xl font-black text-slate-900 tracking-tight mb-2">Return Verification</h1>
+            <p class="text-slate-500 font-medium">Verify item inspections and confirm returns to restore inventory availability.</p>
+        </div>
+
+        {% if messages %}
+        <div class="mb-8 space-y-4">
+            {% for message in messages %}
+            <div class="p-4 rounded-2xl {% if message.tags == 'success' %}bg-emerald-50 text-emerald-700 border border-emerald-100{% else %}bg-rose-50 text-rose-700 border border-rose-100{% endif %} font-bold text-sm">
+                {{ message }}
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <div class="bg-white rounded-[32px] border border-slate-200 shadow-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200">
+                        <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">Asset</th>
+                        <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">Renter Details</th>
+                        <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">Expected Return</th>
+                        <th class="p-6 text-[10px] font-black text-slate-400 uppercase tracking-widest">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                    {% for rental in rentals %}
+                    <tr class="hover:bg-slate-50/50 transition-colors">
+                        <td class="p-6 text-sm">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 bg-slate-100 rounded-xl flex-shrink-0">
+                                    {% if rental.product.image %}
+                                    <img src="{{ rental.product.image.url }}" class="w-full h-full object-cover rounded-xl">
+                                    {% else %}
+                                    <div class="w-full h-full flex items-center justify-center text-xl">📦</div>
+                                    {% endif %}
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-900">{{ rental.product.name }}</p>
+                                    <p class="text-[10px] text-slate-400 font-black uppercase tracking-tight">Owner: {{ rental.product.user_id.first_name }}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="p-6 text-sm">
+                            <p class="font-bold text-slate-700">{{ rental.order.user.first_name }} {{ rental.order.user.last_name }}</p>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-tighter">{{ rental.order.phone }}</p>
+                        </td>
+                        <td class="p-6 text-sm">
+                            <p class="font-bold text-amber-600">{{ rental.expected_return|date:"M d, Y" }}</p>
+                            <p class="text-[10px] text-slate-400 font-black uppercase tracking-tighter">ORDER #BH{{ rental.order.id }}</p>
+                        </td>
+                        <td class="p-6">
+                            <form action="/confirm_return_admin/{{ rental.id }}/" method="POST" onsubmit="return confirm('Verify that the product has been returned safely and inspected?');">
+                                {% csrf_token %}
+                                <button type="submit" 
+                                        class="bg-brand-600 hover:bg-brand-700 text-white text-[10px] font-black px-5 py-2.5 rounded-xl transition-all shadow-lg shadow-brand-100 uppercase tracking-wider">
+                                    Confirm Safe Return
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="p-20 text-center">
+                            <div class="text-4xl mb-4">✅</div>
+                            <p class="font-bold text-slate-400">No pending returns found. All inventory is synced.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer class="mt-20 py-12 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-6 text-center text-[10px] font-black text-slate-400 uppercase tracking-[0.3em]">
+            Admin Restricted • Inventory Sync Core
+        </div>
+    </footer>
+</body>
+</html>

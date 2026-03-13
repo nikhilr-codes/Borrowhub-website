@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | Secure Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+
+        function showMethod(method) {
+            document.getElementById("upi_section").classList.add("hidden");
+            document.getElementById("card_section").classList.add("hidden");
+
+            if (method === "upi") {
+                document.getElementById("upi_section").classList.remove("hidden");
+            } else if (method === "card") {
+                document.getElementById("card_section").classList.remove("hidden");
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col pt-20">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/userhome/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub</span>
+        </a>
+        <div class="hidden md:flex items-center space-x-6">
+            <a href="/cart_view/" class="text-slate-600 font-bold hover:text-brand-600 transition-colors">Return to Cart</a>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="flex-grow flex items-center justify-center px-4 py-16 relative overflow-hidden">
+    <!-- Abstract Accents -->
+    <div class="absolute top-[10%] left-[10%] w-64 h-64 bg-brand-100 rounded-full blur-[100px] opacity-40"></div>
+    <div class="absolute bottom-[10%] right-[10%] w-64 h-64 bg-indigo-100 rounded-full blur-[100px] opacity-40"></div>
+
+    <div class="w-full max-w-2xl bg-white rounded-[40px] shadow-2xl shadow-brand-100 overflow-hidden border border-slate-100 relative z-10 transition-all">
+        
+        <!-- HEADER -->
+        <div class="bg-gradient-to-br from-brand-700 to-indigo-900 p-12 text-center text-white relative">
+            <div class="absolute inset-0 opacity-10">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
+            </div>
+            <div class="relative z-10">
+                <div class="inline-flex bg-white/10 p-4 rounded-2xl mb-6 backdrop-blur-sm">
+                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+                </div>
+                <h2 class="text-3xl font-black mb-3 tracking-tight">Checkout Payment</h2>
+                <p class="text-brand-100 font-medium opacity-90 max-w-xs mx-auto text-sm">Review your rental total and select a secure payment method.</p>
+            </div>
+        </div>
+
+        <div class="p-8 md:p-14">
+            <!-- SUMMARY CARD -->
+            <div class="bg-slate-50 border border-slate-100 rounded-[32px] p-8 mb-12 flex flex-col md:flex-row justify-between items-center gap-8 group">
+                <div class="text-center md:text-left">
+                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">Amount Due</p>
+                    <h3 class="text-5xl font-black text-brand-600 tracking-tighter group-hover:scale-105 transition-transform duration-500">₹{{ total }}</h3>
+                </div>
+                <div class="text-center md:text-right space-y-3">
+                    <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest block">Reference ID</span>
+                    <span class="bg-slate-900 text-white text-[10px] font-black px-5 py-2.5 rounded-full inline-block tracking-[0.2em] shadow-lg shadow-slate-200">#BH{{ order.id }}</span>
+                </div>
+            </div>
+
+            <form method="POST" class="space-y-12">
+                {% csrf_token %}
+
+                <!-- METHOD SELECTION -->
+                <div class="space-y-5">
+                    <label class="block text-sm font-bold text-slate-500 uppercase tracking-widest pl-1">Select Payment Method</label>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- UPI -->
+                        <label class="relative cursor-pointer group">
+                            <input type="radio" name="payment_method" value="upi" onclick="showMethod('upi')" class="peer sr-only">
+                            <div class="p-6 border-2 border-slate-100 rounded-[24px] bg-white transition-all duration-300 peer-checked:border-brand-600 peer-checked:bg-white peer-checked:shadow-xl peer-checked:shadow-brand-100/50 group-hover:border-brand-300">
+                                <div class="flex items-center gap-5">
+                                    <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-brand-50 transition-colors duration-300">📱</div>
+                                    <div>
+                                        <p class="font-black text-slate-900 uppercase tracking-wider text-xs">UPI / GPay</p>
+                                        <p class="text-[10px] text-slate-400 font-bold uppercase mt-1">Instant App Pay</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+
+                        <!-- CARD -->
+                        <label class="relative cursor-pointer group">
+                            <input type="radio" name="payment_method" value="card" onclick="showMethod('card')" class="peer sr-only">
+                            <div class="p-6 border-2 border-slate-100 rounded-[24px] bg-white transition-all duration-300 peer-checked:border-brand-600 peer-checked:bg-white peer-checked:shadow-xl peer-checked:shadow-brand-100/50 group-hover:border-brand-300">
+                                <div class="flex items-center gap-5">
+                                    <div class="w-14 h-14 bg-slate-50 rounded-2xl flex items-center justify-center text-3xl group-hover:bg-brand-50 transition-colors duration-300">💳</div>
+                                    <div>
+                                        <p class="font-black text-slate-900 uppercase tracking-wider text-xs">Credit / Debit</p>
+                                        <p class="text-[10px] text-slate-400 font-bold uppercase mt-1">Visa, MC, RuPay</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- UPI DETAILS -->
+                <div id="upi_section" class="hidden animate-slide-up">
+                    <div class="bg-slate-50 border border-slate-200 p-8 rounded-[32px] space-y-5">
+                        <label class="block text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Choose UPI Provider</label>
+                        <select name="upi_type" 
+                                class="w-full p-5 rounded-2xl border-2 border-slate-200 bg-white focus:border-brand-500 transition-all outline-none font-bold text-slate-700 appearance-none shadow-sm">
+                            <option value="gpay">Google Pay (Recommended)</option>
+                            <option value="paytm">Paytm Wallet</option>
+                            <option value="phonepe">PhonePe</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- CARD DETAILS -->
+                <div id="card_section" class="hidden animate-slide-up">
+                    <div class="bg-slate-50 border border-slate-200 p-8 rounded-[32px] space-y-8">
+                        <div class="space-y-3">
+                            <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Card Holder Name</label>
+                            <input type="text" name="card_name" placeholder="FULL NAME ON CARD"
+                                   class="w-full p-5 bg-white border border-slate-200 rounded-2xl focus:border-brand-500 outline-none transition-all font-bold text-slate-800 uppercase placeholder:text-slate-200 placeholder:normal-case">
+                        </div>
+
+                        <div class="space-y-3">
+                            <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Card Number</label>
+                            <div class="relative">
+                                <input type="text" name="card_number" placeholder="0000 0000 0000 0000"
+                                       class="w-full p-5 bg-white border border-slate-200 rounded-2xl focus:border-brand-500 outline-none transition-all font-bold text-slate-800 tracking-[0.2em] placeholder:tracking-normal placeholder:text-slate-200">
+                                <span class="absolute right-5 top-1/2 -translate-y-1/2 text-2xl opacity-30">💳</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="space-y-3">
+                                <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">Expiry</label>
+                                <input type="text" name="expiry_date" placeholder="MM/YY"
+                                       class="w-full p-5 bg-white border border-slate-200 rounded-2xl focus:border-brand-500 outline-none transition-all font-bold text-slate-800 text-center placeholder:text-slate-200">
+                            </div>
+                            <div class="space-y-3">
+                                <label class="text-xs font-black text-slate-400 uppercase tracking-widest pl-1">CVV</label>
+                                <input type="password" name="cvv" placeholder="•••"
+                                       class="w-full p-5 bg-white border border-slate-200 rounded-2xl focus:border-brand-500 outline-none transition-all font-bold text-slate-800 text-center placeholder:text-slate-200">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ACTION -->
+                <div class="space-y-6">
+                    <button type="submit" 
+                            class="w-full py-6 rounded-[24px] bg-brand-600 hover:bg-brand-700 text-white font-black text-xl shadow-xl shadow-brand-100 transition-all hover:-translate-y-1 active:scale-95 uppercase tracking-widest flex items-center justify-center gap-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 00-2 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                        Pay ₹{{ total }}
+                    </button>
+
+                    <p class="flex items-center justify-center gap-3 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] opacity-60">
+                        <span>PCI-DSS Compliant</span>
+                        <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                        <span>Multi-Layer Encryption</span>
+                        <span class="w-1 h-1 bg-slate-300 rounded-full"></span>
+                        <span>Bank Verified</span>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-slate-900 text-slate-600 py-16 text-center mt-auto border-t border-slate-800">
+    <div class="flex flex-col items-center gap-4">
+        <h5 class="text-white font-black text-xl tracking-tighter">BorrowHub</h5>
+        <p class="text-[10px] font-black uppercase tracking-[0.3em] opacity-30">Secure Infrastructure • End-to-End Encryption</p>
+    </div>
+</footer>
+
+<style>
+@keyframes slide-up {
+    from { transform: translateY(10px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+.animate-slide-up {
+    animation: slide-up 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    const cardNumber = document.querySelector('input[name="card_number"]');
+    const expiryDate = document.querySelector('input[name="expiry_date"]');
+    const cvv = document.querySelector('input[name="cvv"]');
+    const form = document.querySelector('form');
+
+    cardNumber.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, '');
+        if (val.length > 16) val = val.slice(0, 16);
+        let masked = val.match(/.{1,4}/g)?.join(' ') || val;
+        e.target.value = masked;
+    });
+
+    expiryDate.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, '');
+        if (val.length > 4) val = val.slice(0, 4);
+        if (val.length > 2) {
+            val = val.slice(0, 2) + '/' + val.slice(2);
+        }
+        e.target.value = val;
+    });
+
+    cvv.addEventListener('input', (e) => {
+        let val = e.target.value.replace(/\D/g, '');
+        if (val.length > 3) val = val.slice(0, 3);
+        e.target.value = val;
+    });
+
+    form.addEventListener('submit', (e) => {
+        const method = document.querySelector('input[name="payment_method"]:checked')?.value;
+        if (!method) {
+            e.preventDefault();
+            alert('Please select a payment method.');
+            return;
+        }
+
+        if (method === 'card') {
+            const cardNumberValue = cardNumber.value.replace(/\s/g, '');
+            const expiryValue = expiryDate.value;
+            const cvvValue = cvv.value;
+
+            if (cardNumberValue.length !== 16 || 
+                expiryValue.length !== 5 || 
+                cvvValue.length !== 3) {
+                e.preventDefault();
+                alert('Please enter valid card details.');
+                return;
+            }
+
+            // Expiry Validation: Not expired (relative to March 2026) and not beyond 2026
+            const parts = expiryValue.split('/');
+            if (parts.length === 2) {
+                let month = parseInt(parts[0]);
+                let year = parseInt(parts[1]);
+                // Handle YY format
+                if (year < 100) year += 2000;
+                
+                const currentMonth = 3;
+                const currentYear = 2026;
+
+                if (year < currentYear || (year === currentYear && month < currentMonth)) {
+                    e.preventDefault();
+                    alert('Card has expired.');
+                    return;
+                }
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>

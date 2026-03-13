@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | Secure Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col pt-20">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub</span>
+        </a>
+        <a href="/register/" class="bg-brand-50 text-brand-700 font-bold px-6 py-2 rounded-full hover:bg-brand-100 transition-all text-sm active:scale-95">
+            Create Account
+        </a>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="flex-grow flex items-center justify-center px-4 py-16 relative">
+    <!-- Background Accents -->
+    <div class="absolute top-[20%] left-[10%] w-[30%] h-[30%] bg-brand-100 rounded-full blur-[100px] opacity-40 -z-10"></div>
+    <div class="absolute bottom-[20%] right-[10%] w-[20%] h-[20%] bg-indigo-100 rounded-full blur-[80px] opacity-40 -z-10"></div>
+
+    <div class="max-w-md w-full">
+        <!-- Login Card -->
+        <div class="bg-white rounded-[40px] shadow-2xl shadow-brand-100/50 overflow-hidden border border-slate-100 p-10 md:p-14 relative z-10 transition-all">
+            <div class="text-center mb-12">
+                <div class="inline-flex bg-brand-50 p-5 rounded-3xl mb-6 text-brand-600">
+                    <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"></path>
+                    </svg>
+                </div>
+                <h1 class="text-3xl font-black text-slate-900 mb-3 tracking-tight leading-tight">Welcome Back</h1>
+                <p class="text-slate-500 font-medium">Log in to manage your rentals.</p>
+            </div>
+
+            <form method="POST" action="/login/" class="space-y-8">
+                {% csrf_token %}
+                
+                <div class="space-y-3">
+                    <label class="text-sm font-bold text-slate-500 uppercase tracking-widest pl-1">Email Address</label>
+                    <input type="email" name="email" required placeholder="name@example.com"
+                           class="w-full p-5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-brand-500 focus:bg-white outline-none transition-all font-semibold text-slate-800 placeholder:text-slate-300">
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center px-1">
+                        <label class="text-sm font-bold text-slate-500 uppercase tracking-widest">Password</label>
+                        <a href="#" class="text-xs font-bold text-brand-600 hover:text-brand-700 transition-colors">Forgot Password?</a>
+                    </div>
+                    <input type="password" name="password" required placeholder="••••••••"
+                           class="w-full p-5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-brand-500 focus:bg-white outline-none transition-all font-semibold text-slate-800 placeholder:text-slate-300">
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" 
+                            class="w-full py-5 bg-brand-600 hover:bg-brand-700 text-white font-black rounded-2xl shadow-xl shadow-brand-100 transition-all hover:shadow-brand-300 active:scale-[0.98] uppercase tracking-wider text-sm">
+                        Sign In Securely
+                    </button>
+                </div>
+
+                <div class="text-center mt-10">
+                    <p class="text-sm text-slate-500 font-medium">
+                        New here? 
+                        <a href="/register/" class="text-brand-600 font-black hover:underline ml-1">Create an account</a>
+                    </p>
+                </div>
+            </form>
+        </div>
+        
+        <p class="text-center mt-12 text-[10px] text-slate-400 uppercase font-black tracking-[0.3em] opacity-60">
+            © 2026 BorrowHub • Secure Authentication
+        </p>
+    </div>
+</main>
+
+<!-- Messaging System -->
+{% if messages %}
+<div class="fixed bottom-10 right-10 space-y-4 z-[100]">
+    {% for message in messages %}
+    <div class="bg-white border border-slate-100 overflow-hidden rounded-[24px] shadow-2xl flex items-center justify-between p-5 max-w-sm animate-bounce-in">
+        <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center {% if message.tags == 'success' %}bg-green-50 text-green-600{% else %}bg-red-50 text-red-600{% endif %}">
+                {% if message.tags == 'success' %}
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                {% else %}
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                {% endif %}
+            </div>
+            <p class="font-bold text-sm text-slate-700">{{ message }}</p>
+        </div>
+        <button onclick="this.parentElement.remove()" class="ml-4 text-slate-300 hover:text-slate-600 transition-colors">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<style>
+@keyframes bounce-in {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+.animate-bounce-in {
+    animation: bounce-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+</style>
+
+</body>
+</html>

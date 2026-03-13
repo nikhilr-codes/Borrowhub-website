@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | Incident Registry</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col pt-20">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/userhome/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub</span>
+        </a>
+        <a href="/userhome/" class="text-slate-600 hover:text-brand-600 transition-colors font-black text-sm uppercase tracking-widest">Back.</a>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="flex-grow flex items-center justify-center px-4 py-20 relative overflow-hidden">
+    <!-- Abstract Accents -->
+    <div class="absolute top-[10%] left-[10%] w-80 h-80 bg-rose-100 rounded-full blur-[140px] opacity-30"></div>
+    <div class="absolute bottom-[10%] right-[10%] w-80 h-80 bg-brand-100 rounded-full blur-[140px] opacity-30"></div>
+
+    <div class="w-full max-w-xl bg-white rounded-[48px] shadow-2xl shadow-brand-100/40 overflow-hidden border border-slate-100 relative z-10">
+        
+        <!-- HEADER -->
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-12 text-center text-white relative">
+            <div class="absolute inset-0 opacity-10">
+                 <div class="absolute bottom-0 left-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
+            </div>
+            <div class="relative z-10">
+                <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center mx-auto mb-6 backdrop-blur-sm text-3xl">
+                    📢
+                </div>
+                <h2 class="text-3xl font-black mb-3 tracking-tight uppercase">Incident Registry</h2>
+                <p class="text-slate-400 font-medium opacity-80 max-w-xs mx-auto text-sm italic">Report any deviations or marketplace anomalies for immediate review.</p>
+            </div>
+        </div>
+
+        <div class="p-10 md:p-14">
+            {% if messages %}
+            <div class="mb-10 space-y-4">
+                {% for message in messages %}
+                <div class="p-6 bg-brand-50 border border-brand-100 rounded-3xl text-brand-700 text-center font-bold text-xs uppercase tracking-widest animate-pulse">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="POST" action="/complaint/" class="space-y-8">
+                {% csrf_token %}
+
+                <div class="space-y-2 group">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-2">Subject Node</label>
+                    <input type="text" name="name" value="{{ user.first_name }} {{ user.last_name }}" required placeholder="OPERATOR NAME"
+                           class="w-full p-5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-brand-500 focus:bg-white outline-none transition-all font-bold text-slate-800 uppercase shadow-sm">
+                </div>
+
+                <div class="space-y-2 group">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-2">Node Communication</label>
+                    <input type="email" name="email" value="{{ user.email }}" required placeholder="COMMUNICATION ADDRESS"
+                           class="w-full p-5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-brand-500 focus:bg-white outline-none transition-all font-bold text-slate-800 uppercase shadow-sm">
+                </div>
+
+                <div class="space-y-2 group">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest pl-2">Anomaly Description</label>
+                    <textarea name="message" required rows="5" placeholder="DESCRIBE THE RECENT INCIDENT..."
+                              class="w-full p-5 bg-slate-50 border border-slate-200 rounded-2xl focus:border-brand-500 focus:bg-white outline-none transition-all font-semibold text-slate-700 resize-none shadow-sm"></textarea>
+                </div>
+
+                <div class="pt-6">
+                    <button type="submit" 
+                            class="w-full py-6 bg-slate-900 hover:bg-black text-white font-black rounded-[24px] shadow-xl shadow-slate-200 transition-all transform hover:-translate-y-1 active:scale-95 uppercase tracking-[0.2em] text-sm">
+                        INITIALIZE REPORT
+                    </button>
+                    <div class="flex flex-col items-center mt-8 space-y-4">
+                        <a href="/userhome/" class="text-[10px] font-black text-brand-600 hover:text-brand-700 uppercase tracking-[0.2em] transition-colors">
+                            ← Revert to Core
+                        </a>
+                        <p class="text-[9px] font-black text-slate-300 uppercase tracking-[0.4em] opacity-40">BorrowHub Protocol Support • 2026</p>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</main>
+
+<footer class="bg-slate-900 text-slate-600 py-16 text-center border-t border-slate-800">
+    <div class="flex flex-col items-center gap-4">
+        <h5 class="text-white font-black text-2xl tracking-tighter">BorrowHub</h5>
+        <p class="text-xs font-bold opacity-30 uppercase tracking-[0.2em]">Secure Support Channel • Authorized Access Only.</p>
+    </div>
+</footer>
+
+</body>
+</html>

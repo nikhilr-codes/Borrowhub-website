@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Listings | BorrowHub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f8fafc] text-slate-900">
+
+<nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-blue-700" href="/userhome/">
+            <span>BorrowHub</span>
+        </a>
+        <div class="flex items-center space-x-8">
+            <a href="/userhome/" class="text-slate-600 font-semibold hover:text-blue-600 transition-colors">Home</a>
+            <a href="/addproduct/" class="bg-blue-600 text-white font-bold px-6 py-2 rounded-full hover:bg-blue-700 shadow-md transition-all">Add New</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-7xl mx-auto pt-32 pb-20 px-6">
+    <!-- Header & Earnings -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+        <div class="lg:col-span-2">
+            <h1 class="text-4xl font-black tracking-tight text-slate-900 mb-4">My Listings</h1>
+            <p class="text-lg text-slate-500 font-medium">Manage the items you've shared with the community and track your performance.</p>
+        </div>
+        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-[32px] p-8 text-white shadow-2xl shadow-blue-200 relative overflow-hidden">
+            <div class="relative z-10">
+                <p class="text-blue-100 font-bold uppercase tracking-widest text-xs mb-2">Total Earnings</p>
+                <h2 class="text-5xl font-black mb-4">₹{{ total_earnings }}</h2>
+                <div class="flex items-center gap-2 text-blue-100 text-sm font-semibold">
+                    <span class="bg-blue-500/30 px-3 py-1 rounded-full text-white">Verified Account</span>
+                </div>
+            </div>
+            <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+        </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+        {% for product in products %}
+        <div class="bg-white rounded-[40px] border border-slate-100 shadow-sm overflow-hidden flex flex-col group hover:shadow-xl transition-all duration-500">
+            <div class="relative h-64">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="w-full h-full object-cover">
+                {% else %}
+                    <div class="w-full h-full bg-slate-100 flex items-center justify-center text-slate-300">🖼️</div>
+                {% endif %}
+                <div class="absolute top-4 left-4">
+                    {% if product.available %}
+                        <span class="bg-emerald-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Available</span>
+                    {% else %}
+                        <span class="bg-amber-500 text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest">Rented Out</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="p-8">
+                <h3 class="text-xl font-bold text-slate-900 mb-2">{{ product.name }}</h3>
+                <p class="text-slate-500 text-sm mb-6 line-clamp-2">{{ product.description }}</p>
+                <div class="flex items-center justify-between mb-6">
+                    <span class="text-2xl font-black text-blue-600">₹{{ product.rent_per_day }}<span class="text-xs text-slate-400">/day</span></span>
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">{{ product.category }}</span>
+                </div>
+                <div class="flex gap-3">
+                    <a href="/edit_product/?id={{ product.id }}" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-3 rounded-2xl text-center transition-colors">Edit</a>
+                    <a href="/delete_product/?id={{ product.id }}" class="bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold px-6 py-3 rounded-2xl transition-colors" onclick="return confirm('Delete this listing?')">🗑️</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full text-center py-20 bg-slate-50 border-2 border-dashed border-slate-200 rounded-[40px]">
+            <p class="text-slate-400 font-bold text-xl mb-6">You haven't listed anything yet.</p>
+            <a href="/addproduct/" class="bg-blue-600 text-white font-bold px-10 py-4 rounded-full shadow-lg shadow-blue-100 inline-block">List Your First Item</a>
+        </div>
+        {% endfor %}
+    </div>
+</main>
+
+<footer class="bg-slate-900 text-slate-500 py-12 text-center">
+    <p class="font-bold">© 2026 BorrowHub | Owner Dashboard</p>
+</footer>
+
+</body>
+</html>

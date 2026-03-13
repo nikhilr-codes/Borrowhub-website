@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | My Wishlist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 min-h-screen flex flex-col pt-20">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/userhome/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub</span>
+        </a>
+        
+        <div class="hidden lg:flex items-center space-x-10">
+            <a href="/userhome/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Home</a>
+            <a href="/cart_view/" class="text-brand-600 font-bold border-b-2 border-brand-600 pb-1">🛒 Cart</a>
+            <a href="/profile/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">👤 Profile</a>
+            <a href="/logout/" class="bg-brand-600 text-white font-bold px-6 py-2 rounded-full hover:bg-brand-700 shadow-md shadow-brand-200 transition-all active:scale-95 text-sm">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- CONTENT -->
+<main class="max-w-7xl mx-auto w-full px-6 py-16 flex-grow">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+            <div class="flex items-center gap-3 mb-4">
+                <span class="px-4 py-1.5 text-xs font-black bg-brand-50 text-brand-600 rounded-full uppercase tracking-widest">Your Collection</span>
+                <span class="text-slate-300 font-bold">/</span>
+                <span class="text-slate-500 font-bold text-sm">{{ total_items }} Items</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">Your Wishlist</h1>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        
+        <!-- CART ITEMS LIST -->
+        <div class="lg:col-span-8 space-y-6">
+            {% for item in cart_items %}
+            <div class="group bg-white rounded-[40px] p-6 shadow-sm border border-slate-100 flex flex-col md:flex-row items-center gap-8 hover:shadow-2xl hover:shadow-brand-100 transition-all duration-500">
+                
+                <!-- PRODUCT IMAGE -->
+                <div class="w-full md:w-44 h-32 flex-shrink-0 overflow-hidden rounded-[32px] border border-slate-100">
+                    {% if item.product_id.image %}
+                        <img src="{{ item.product_id.image.url }}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    {% else %}
+                        <div class="w-full h-full bg-slate-50 flex items-center justify-center text-slate-200">
+                            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- INFO -->
+                <div class="flex-grow text-center md:text-left">
+                    <h3 class="font-black text-2xl text-slate-900 mb-2 group-hover:text-brand-600 transition-colors">{{ item.product_id.name }}</h3>
+                    <div class="flex flex-wrap justify-center md:justify-start items-center gap-4">
+                        <span class="text-brand-600 font-black text-lg">₹{{ item.product_id.rent_per_day }}<span class="text-slate-400 font-bold text-xs uppercase ml-1">/ day</span></span>
+                        <span class="w-1 h-1 bg-slate-200 rounded-full"></span>
+                        <span class="text-slate-400 font-bold text-sm">ID: #{{ item.id }}</span>
+                    </div>
+                </div>
+
+                <!-- DURATION UPDATE -->
+                <div class="flex flex-col items-center bg-slate-50 p-4 rounded-3xl border border-slate-100">
+                    <label class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Duration</label>
+                    <form action="/update_cart/" method="POST" class="flex items-center">
+                        {% csrf_token %}
+                        <input type="hidden" name="cart_id" value="{{ item.id }}">
+                        <input type="number" name="days" value="{{ item.days }}" min="1"
+                               onchange="this.form.submit()"
+                               class="w-16 p-2 bg-white border border-slate-200 rounded-xl text-center font-black text-brand-700 focus:border-brand-500 outline-none transition-all shadow-sm">
+                        <span class="ml-2 font-bold text-xs text-slate-500 uppercase">Days</span>
+                    </form>
+                </div>
+
+                <!-- REMOVE ACTION -->
+                <a href="/delete_cart/?id={{ item.id }}" 
+                   class="p-5 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-[24px] transition-all group-hover:scale-105"
+                   title="Remove item">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                    </svg>
+                </a>
+            </div>
+            {% empty %}
+            <div class="bg-white rounded-[48px] p-24 text-center border-2 border-dashed border-slate-100 flex flex-col items-center">
+                <div class="w-24 h-24 bg-brand-50 rounded-full flex items-center justify-center text-5xl mb-8">🛒</div>
+                <h3 class="text-3xl font-black text-slate-900 mb-4">Your cart is empty</h3>
+                <p class="text-slate-500 mb-10 max-w-xs font-medium leading-relaxed">Discover premium tools, vehicles, and lifestyle items ready for your next adventure.</p>
+                <a href="/userhome/" class="bg-brand-600 text-white font-black px-12 py-5 rounded-[24px] shadow-xl shadow-brand-100 hover:bg-brand-700 transition-all hover:-translate-y-1 active:scale-95">
+                    START BROWSING
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- SUMMARY SIDEBAR -->
+        <div class="lg:col-span-4 lg:sticky lg:top-28">
+            <div class="bg-white rounded-[40px] shadow-2xl shadow-brand-100/40 overflow-hidden border border-slate-100">
+                <div class="bg-slate-900 p-8 text-white">
+                    <div class="flex items-center gap-3 mb-2">
+                        <div class="w-2 h-2 bg-brand-400 rounded-full animate-pulse"></div>
+                        <span class="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Order Summary</span>
+                    </div>
+                    <h2 class="text-2xl font-black">Ready to Rent?</h2>
+                </div>
+                
+                <div class="p-8 space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center text-slate-500">
+                            <span class="font-bold text-sm">Total items in cart</span>
+                            <span class="font-black text-slate-900">{{ total_items }}</span>
+                        </div>
+                        <div class="flex justify-between items-center text-slate-500">
+                            <span class="font-bold text-sm">Base Rental Rate</span>
+                            <span class="font-black text-slate-900">₹{{ total_rent }}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-6 border-t border-slate-100 flex flex-col gap-2">
+                        <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Grand Total</span>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-5xl font-black text-brand-600 tracking-tighter">₹{{ grand_total }}</span>
+                            <span class="text-slate-400 font-bold text-xs">/ incl. tax</span>
+                        </div>
+                    </div>
+
+                    <a href="/checkout/" class="mt-8 flex items-center justify-center w-full py-6 bg-brand-600 hover:bg-brand-700 text-white font-black rounded-[24px] shadow-xl shadow-brand-100 transition-all hover:-translate-y-1 active:scale-95 text-lg uppercase tracking-wider">
+                        CHECKOUT NOW
+                    </a>
+
+                    <div class="flex flex-col items-center gap-4 pt-6 border-t border-slate-50 mt-4">
+                        <div class="flex items-center gap-2 text-[10px] text-slate-400 font-black uppercase tracking-widest">
+                            <svg class="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                            </svg>
+                            Secure Rental Shield
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-500 py-12 text-center border-t border-slate-800">
+    <div class="flex flex-col items-center gap-3">
+        <h5 class="text-white font-black text-xl tracking-tighter">BorrowHub</h5>
+        <p class="text-xs font-bold opacity-40 uppercase tracking-[0.2em]">Designed for the Community • 2026</p>
+    </div>
+</footer>
+
+</body>
+</html>

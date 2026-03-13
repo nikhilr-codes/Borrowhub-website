@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BorrowHub | Premium Rental Marketplace</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% load static %}
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae2fd',
+                            300: '#7ccbfd',
+                            400: '#38aff9',
+                            500: '#0e94e9',
+                            600: '#0276c7',
+                            700: '#035da2',
+                        },
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-[#f8fafc] text-slate-900 overflow-x-hidden">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 backdrop-blur-md bg-white/70 border-b border-slate-200/60 h-20 flex items-center">
+    <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+        <a class="flex items-center gap-3 font-extrabold text-2xl tracking-tighter text-brand-700" href="/">
+            <img src="{% static 'images/logo.svg' %}" class="w-10 h-10" alt="Logo">
+            <span>BorrowHub</span>
+        </a>
+        
+        <div class="hidden md:flex items-center space-x-10">
+            {% if request.session.id %}
+                <a href="/userhome/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Marketplace</a>
+                <a href="/complaint/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Complaints</a>
+                <a href="/profile/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Profile</a>
+                <a href="/logout/" class="bg-brand-600 text-white font-bold px-6 py-2 rounded-full hover:bg-brand-700 shadow-md shadow-brand-200 transition-all">
+                    Logout
+                </a>
+            {% else %}
+                <a href="/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Home</a>
+                <a href="/login/" class="text-slate-600 font-semibold hover:text-brand-600 transition-colors">Login</a>
+                <a href="/register/" class="bg-brand-600 text-white font-bold px-8 py-3 rounded-full hover:bg-brand-700 shadow-lg shadow-brand-200 transition-all active:scale-95">
+                    Join Now
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="relative pt-44 pb-32 px-6 overflow-hidden">
+    <div class="absolute -top-[10%] -left-[10%] w-[40%] h-[40%] bg-brand-100 rounded-full blur-[120px] opacity-60"></div>
+    <div class="absolute -bottom-[5%] -right-[5%] w-[30%] h-[30%] bg-indigo-100 rounded-full blur-[100px] opacity-60"></div>
+
+    <div class="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10">
+        <span class="inline-block px-4 py-1.5 mb-6 text-sm font-bold tracking-wider text-brand-600 uppercase bg-brand-50 rounded-full">
+            Premium Rental Experience
+        </span>
+        <h1 class="text-6xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tight text-slate-900">
+            Rent Smart. <br>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-600">Save More.</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-slate-500 mb-12 max-w-2xl font-medium leading-relaxed">
+            Access high-end equipment, vehicles, and lifestyle items without the heavy cost of ownership. Your sustainable marketplace.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-6">
+            <a href="/register/" class="bg-brand-600 text-white px-10 py-5 rounded-2xl font-extrabold text-lg shadow-xl shadow-brand-200 hover:bg-brand-700 hover:-translate-y-1 transition-all active:scale-95">
+                START EXPLORING
+            </a>
+            <a href="/login/" class="bg-white text-slate-700 px-10 py-5 rounded-2xl font-extrabold text-lg border border-slate-200 hover:bg-slate-50 hover:-translate-y-1 transition-all active:scale-95">
+                Sign In
+            </a>
+        </div>
+        
+        <!-- Animated Mockup/Indicator -->
+        <div class="mt-20 w-full max-w-5xl mx-auto rounded-[32px] overflow-hidden shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] border border-white p-2 bg-white/20 backdrop-blur-sm animate-float">
+            <div class="rounded-[24px] overflow-hidden aspect-[21/9] bg-gradient-to-br from-brand-500 to-indigo-700 flex items-center justify-center">
+                 <div class="text-white/20 font-black text-9xl select-none">BORROW HUB</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS -->
+<section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+        <div>
+            <div class="text-4xl font-black text-brand-600 mb-2">15k+</div>
+            <div class="text-slate-500 font-semibold">Active Users</div>
+        </div>
+        <div>
+            <div class="text-4xl font-black text-brand-600 mb-2">2.5k</div>
+            <div class="text-slate-500 font-semibold">Products</div>
+        </div>
+        <div>
+            <div class="text-4xl font-black text-brand-600 mb-2">50+</div>
+            <div class="text-slate-500 font-semibold">Cities</div>
+        </div>
+        <div>
+            <div class="text-4xl font-black text-brand-600 mb-2">4.9/5</div>
+            <div class="text-slate-500 font-semibold">User Rating</div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+        <div class="mb-20 text-center">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">Why Choose Us?</h2>
+            <p class="text-slate-500 text-lg max-w-xl mx-auto">We provide the most secure and affordable way to rent premium assets across the country.</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-10">
+            <div class="group bg-white p-10 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-brand-100 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 mb-8 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300 text-3xl">
+                    ₹
+                </div>
+                <h3 class="font-bold text-2xl mb-4">Affordable</h3>
+                <p class="text-slate-500 leading-relaxed">Rent premium products at a fraction of the cost. Pay only for what you use, when you use it.</p>
+            </div>
+            
+            <div class="group bg-white p-10 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-brand-100 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 mb-8 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300 text-3xl">
+                    🛡️
+                </div>
+                <h3 class="font-bold text-2xl mb-4">Secure</h3>
+                <p class="text-slate-500 leading-relaxed">Every user and item goes through a rigorous verification process to ensure safety for everyone.</p>
+            </div>
+            
+            <div class="group bg-white p-10 rounded-[32px] border border-slate-100 shadow-sm hover:shadow-2xl hover:shadow-brand-100 hover:-translate-y-2 transition-all duration-300">
+                <div class="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center text-brand-600 mb-8 group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300 text-3xl">
+                    🌿
+                </div>
+                <h3 class="font-bold text-2xl mb-4">Eco Friendly</h3>
+                <p class="text-slate-500 leading-relaxed">By sharing items, we reduce the demand for new production, helping the planet one rental at a time.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 px-6">
+    <div class="max-w-6xl mx-auto bg-brand-700 rounded-[40px] p-12 md:p-20 text-center text-white relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-32 -mt-32"></div>
+        <div class="relative z-10">
+            <h2 class="text-4xl md:text-5xl font-black mb-8">Ready to join the community?</h2>
+            <p class="text-xl text-brand-100 mb-12 max-w-2xl mx-auto font-medium">Create an account today and get ₹100 credit on your first rental.</p>
+            <a href="/register/" class="bg-white text-brand-700 px-12 py-5 rounded-2xl font-black text-xl hover:bg-brand-50 transition-all shadow-xl shadow-brand-900 active:scale-95 inline-block">
+                GET STARTED NOW
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-slate-900 text-slate-400 py-24 px-6 mt-20">
+    <div class="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
+        <div class="col-span-2">
+            <a class="flex items-center gap-3 font-extrabold text-3xl tracking-tighter text-white mb-8" href="/">
+                <img src="{% static 'images/logo.svg' %}" class="w-10 h-10 brightness-0 invert" alt="Logo">
+                <span>BorrowHub</span>
+            </a>
+            <p class="text-lg max-w-sm mb-6 leading-relaxed">
+                The premium marketplace for renting high-value assets securely and affordably.
+            </p>
+        </div>
+        
+        <div>
+            <h5 class="font-bold text-white uppercase tracking-widest text-sm mb-8">Navigation</h5>
+            <div class="flex flex-col space-y-4 font-semibold">
+                <a href="/" class="hover:text-brand-400 transition-colors">Home</a>
+                <a href="/login/" class="hover:text-brand-400 transition-colors">Login</a>
+                <a href="/register/" class="hover:text-brand-400 transition-colors">Join Now</a>
+            </div>
+        </div>
+        
+        <div>
+            <h5 class="font-bold text-white uppercase tracking-widest text-sm mb-8">Support</h5>
+            <div class="flex flex-col space-y-4 font-semibold">
+                <p>nikhi@gmail.com</p>
+                <a href="/complaint/" class="hover:text-brand-400 transition-colors">Submit Complaint</a>
+                <p>Privacy Policy</p>
+                <p>Terms of Service</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="max-w-7xl mx-auto border-t border-slate-800 mt-20 pt-10 flex flex-col md:flex-row justify-between items-center text-sm font-medium">
+        <p>© 2026 BorrowHub. Built with passion.</p>
+        <div class="flex space-x-8 mt-6 md:mt-0">
+            <span>Instagram</span>
+            <span>Twitter</span>
+            <span>LinkedIn</span>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>
